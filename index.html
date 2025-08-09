@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Loan Story – Help Me Recover</title>
+  <style>
+    :root{
+      --accent:#ff6b6b;
+      --muted:#555;
+      --card:#fff;
+      --bg:#f8f9fa;
+      --progress-bg:#e6eef8;
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family:Arial,Helvetica,sans-serif;
+      margin:0;
+      background:var(--bg);
+      color:#222;
+      line-height:1.5;
+    }
+    header{
+      background:linear-gradient(90deg,var(--accent),#ff8a8a);
+      color:white;
+      padding:22px 16px;
+      text-align:center;
+    }
+    header h1{margin:0;font-size:20px}
+    header p{margin:6px 0 0;font-size:14px;opacity:0.95}
+
+    .container{max-width:940px;margin:20px auto;padding:18px}
+
+    .card{
+      background:var(--card);
+      border-radius:10px;
+      padding:18px;
+      box-shadow:0 6px 18px rgba(20,20,40,0.06);
+      margin-bottom:18px;
+    }
+
+    .story h2{color:var(--accent);margin-top:0}
+    .story p{color:var(--muted);margin:8px 0}
+
+    .images{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:10px;
+      margin-top:14px;
+    }
+    .images img{
+      width:100%;
+      height:480px;
+      object-fit:cover;
+      border-radius:8px;
+      background:#ddd;
+    }
+
+    .donation-box{background:#fff7e6;border-radius:10px;padding:16px;border:1px solid #ffe9c5}
+    .donation-box h2{color:var(--accent);margin-top:0}
+    .qr{display:flex;gap:16px;align-items:center}
+    .qr img{width:240px;height:480px;border-radius:8px;background:#f0f0f0}
+    .bank-details p{margin:6px 0;color:#222}
+
+    .updates h3{color:var(--accent);margin:0 0 8px 0}
+    .updates ul{margin:8px 0 0 18px;color:var(--muted)}
+
+    /* Progress area */
+    .progress-wrap{margin-top:14px;background:#fff;border-radius:8px;padding:12px;border:1px solid #eef4fb}
+    .progress-meta{display:flex;justify-content:space-between;align-items:center}
+    .progress-meta .left{font-weight:600}
+    .progress-bar{margin-top:10px;background:var(--progress-bg);height:18px;border-radius:999px;overflow:hidden;border:1px solid rgba(0,0,0,0.04)}
+    .progress-bar > i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--accent),#ffd166);transition:width 1s ease}
+
+    /* small text */
+    .small{font-size:13px;color:var(--muted)}
+    .note{margin-top:8px;font-size:13px;color:#0b5; font-weight:600}
+
+    @media (max-width:720px){
+      .images{grid-template-columns:repeat(2,1fr)}
+      .qr{flex-direction:column}
+      .qr img{width:240px;height:480px}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>My Loan Story – Mera Safar</h1>
+    <p>From heavy debt to hope — aapka ek chhota sa help can change my life</p>
+  </header>
+
+  <main class="container">
+
+    <section class="card story">
+      <h2>My Story — Meri Kahani</h2>
+      <p>
+        I am under a total loan of <strong>₹10,40,000</strong>.  
+        <br>Finance app / bank loan: <strong>₹6,40,000</strong>.  
+        <br>Loan from people (friends/family): <strong>₹4,00,000</strong> — <strong>8% interest per month</strong>.
+      </p>
+      <p class="small">
+        Every month I work hard to pay EMIs and interest. It is stressful and affects life.  
+        I will be fully transparent — every payment and proof will be shown here.
+      </p>
+
+      <!-- PROGRESS -->
+      <div class="progress-wrap" aria-live="polite">
+        <div class="progress-meta">
+          <div class="left">Paid so far: <strong>₹<span id="paidAmount">76,700</span></strong></div>
+          <div class="right small">Goal: ₹<span id="totalAmount">10,40,000</span></div>
+        </div>
+
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Payment progress">
+          <i id="progressFill"></i>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+          <div class="small">Completed: <strong><span id="percentText">0%</span></strong></div>
+          <div class="small">Remaining: ₹<span id="remainingAmount">0</span></div>
+        </div>
+
+        <div class="note">Your payment gets updated within 15 minutes — <em>aapka payment 15 मिनट के अंदर अपडेट होगा</em></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 style="color:var(--accent);margin-top:0">Proof Gallery</h3>
+      <p class="small">I upload receipts and statements here for transparency. (Account numbers may be partially hidden.)</p>
+
+      <div class="images">
+        <!-- Converted Drive link (make sure file is shared 'Anyone with link') -->
+        <img src="lone-1.jpg" alt="Loan Proof 1">
+        <img src="loan-2.jpg" alt="Loan Proof 2">
+        <img src="loan-3.jpg" alt="Loan Proof 3">
+        <img src="loan-4.jpg" alt="Loan Proof 4">
+        <img src="loan-5.jpg" alt="Loan Proof 5">
+        <img src="loan-6.jpg" alt="Loan Proof 6">
+      </div>
+      </section>
+
+    <section class="card donation-box">
+      <h2>How You Can Help</h2>
+      <p class="small">Scan QR or use UPI / bank details. Every small help reduces the pressure.</p>
+
+      <div class="qr">
+        <img src="scanner.jpg" alt="QR code placeholder">
+        <div class="bank-details">
+          <p><strong>UPI ID:</strong> 6204514215@pthdfc ( Akarshit raj )</p>
+          <p><strong>Bank:</strong> State Bank of India</p>
+          <p><strong>Account No:</strong> 43546227320</p>
+          <p><strong>IFSC:</strong> SBIN0064398</p>
+        </div>
+      </div>
+      <p class="small" style="margin-top:10px">I will show proof for every received payment and update the progress here within 15 minutes of the transaction.</p>
+    </section>
+
+    <section class="card updates">
+         </section>
+
+  </main>
+
+  <script>
+    // Set the numbers you asked for:
+    const paid = 76700;         // done amount
+    const total = 1040000;      // total = 10,40,000
+
+    // Compute remaining and percent (rounded to 2 decimals)
+    const remaining = Math.max(0, total - paid);
+    const percent = (paid / total) * 100;
+    const percentRounded = Math.round(percent * 100) / 100; // two decimals
+
+    // Inject into page
+    document.getElementById('paidAmount').innerText = paid.toLocaleString('en-IN');
+    document.getElementById('totalAmount').innerText = total.toLocaleString('en-IN');
+    document.getElementById('remainingAmount').innerText = remaining.toLocaleString('en-IN');
+    document.getElementById('percentText').innerText = percentRounded + '%';
+
+    // Animate progress bar fill (clamped 0..100)
+    const fill = document.getElementById('progressFill');
+    const pct = Math.max(0, Math.min(100, percentRounded));
+    // Small delay so animation is visible
+    setTimeout(() => { fill.style.width = pct + '%'; 
+      // update aria-valuenow for accessibility
+      const bar = document.querySelector('.progress-bar');
+      if(bar) bar.setAttribute('aria-valuenow', pct.toString());
+    }, 150);
+
+    // Optional: function to add a live update (you can call from console)
+    function addUpdate(text){
+      const ul = document.getElementById('updatesList');
+      const li = document.createElement('li');
+      const today = new Date().toLocaleDateString('en-IN');
+      li.textContent = `${today} – ${text}`;
+      ul.insertBefore(li, ul.firstChild);
+    }
+
+    // Example: addUpdate('Received ₹500 donation via UPI — proof uploaded.');
+  </script>
+
+</body>
+</html>
